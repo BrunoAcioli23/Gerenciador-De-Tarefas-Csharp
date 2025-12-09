@@ -71,11 +71,9 @@ namespace GerenciadorDeTarefas.Controllers
             if (cartao == null)
                 return RedirectToAction(nameof(Index));
 
-            // Buscar todas as listas para o dropdown
             var listas = _context.Listas.OrderBy(l => l.Posicao).ToList();
             ViewBag.Listas = new SelectList(listas, "Id", "Titulo", cartao.ListaId);
 
-            // Buscar quantidade de cards na lista atual para definir posições
             var listaAtual = _context.Listas
                 .Include(l => l.Cartoes)
                 .FirstOrDefault(l => l.Id == cartao.ListaId);
@@ -93,7 +91,6 @@ namespace GerenciadorDeTarefas.Controllers
                 ViewBag.Posicoes = posicoes;
             }
 
-            // Buscar todas as etiquetas disponíveis
             var todasEtiquetas = _context.Etiquetas.ToList();
             var etiquetasSelecionadas = cartao.CardEtiquetas.Select(ce => ce.EtiquetaId).ToList();
             
@@ -128,13 +125,11 @@ namespace GerenciadorDeTarefas.Controllers
 
                 if (cartaoOriginal != null)
                 {
-                    // Atualizar dados básicos
                     cartaoOriginal.Titulo = card.Titulo;
                     cartaoOriginal.Descricao = card.Descricao;
                     cartaoOriginal.DataInicio = card.DataInicio;
                     cartaoOriginal.DataFim = card.DataFim;
 
-                    // Atualizar etiquetas
                     cartaoOriginal.CardEtiquetas.Clear();
                     if (etiquetasSelecionadas != null)
                     {
@@ -148,10 +143,8 @@ namespace GerenciadorDeTarefas.Controllers
                         }
                     }
 
-                    // Verificar se mudou de lista
                     if (cartaoOriginal.ListaId != card.ListaId)
                     {
-                        // Remover da lista antiga - reorganizar posições
                         var cartoesListaAntiga = _context.Cartoes
                             .Where(c => c.ListaId == cartaoOriginal.ListaId && c.Posicao > cartaoOriginal.Posicao)
                             .ToList();
@@ -164,7 +157,6 @@ namespace GerenciadorDeTarefas.Controllers
                         cartaoOriginal.ListaId = card.ListaId;
                         cartaoOriginal.Posicao = card.Posicao;
 
-                        // Adicionar na nova lista - reorganizar posições
                         var cartoesNovaLista = _context.Cartoes
                             .Where(c => c.ListaId == card.ListaId && c.Id != card.Id && c.Posicao >= card.Posicao)
                             .OrderBy(c => c.Posicao)
@@ -177,7 +169,6 @@ namespace GerenciadorDeTarefas.Controllers
                     }
                     else if (cartaoOriginal.Posicao != card.Posicao)
                     {
-                        // Moveu dentro da mesma lista
                         var cartoesNaLista = _context.Cartoes
                             .Where(c => c.ListaId == card.ListaId && c.Id != card.Id)
                             .OrderBy(c => c.Posicao)
@@ -185,7 +176,6 @@ namespace GerenciadorDeTarefas.Controllers
 
                         if (card.Posicao < cartaoOriginal.Posicao)
                         {
-                            // Moveu para cima - empurrar cards para baixo
                             foreach (var c in cartoesNaLista.Where(c => c.Posicao >= card.Posicao && c.Posicao < cartaoOriginal.Posicao))
                             {
                                 c.Posicao++;
@@ -193,7 +183,6 @@ namespace GerenciadorDeTarefas.Controllers
                         }
                         else
                         {
-                            // Moveu para baixo - puxar cards para cima
                             foreach (var c in cartoesNaLista.Where(c => c.Posicao > cartaoOriginal.Posicao && c.Posicao <= card.Posicao))
                             {
                                 c.Posicao--;

@@ -15,7 +15,6 @@ function atualizarPosicoes() {
     const listaId = document.getElementById('selectLista').value;
     const selectPosicao = document.getElementById('selectPosicao');
     
-    // Fazer uma requisição para obter o número de cards na lista selecionada
     fetch(`/Home/ObterPosicoesLista?listaId=${listaId}`)
         .then(response => response.json())
         .then(data => {
@@ -28,7 +27,6 @@ function atualizarPosicoes() {
                 selectPosicao.appendChild(option);
             }
             
-            // Adicionar opção "Última posição"
             const optionUltima = document.createElement('option');
             optionUltima.value = data.totalPosicoes + 1;
             optionUltima.text = `Posição ${data.totalPosicoes + 1} (Última)`;

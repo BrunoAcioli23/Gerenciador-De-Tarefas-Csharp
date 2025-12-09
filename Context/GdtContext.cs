@@ -19,7 +19,6 @@ namespace GerenciadorDeTarefas.Context
         {
             base.OnModelCreating(modelBuilder);
 
-            // Configurar relacionamento muitos-para-muitos
             modelBuilder.Entity<CardEtiqueta>()
                 .HasOne(ce => ce.Card)
                 .WithMany(c => c.CardEtiquetas)
@@ -30,7 +29,6 @@ namespace GerenciadorDeTarefas.Context
                 .WithMany(e => e.CardEtiquetas)
                 .HasForeignKey(ce => ce.EtiquetaId);
 
-            // Seed - Etiquetas padrão
             modelBuilder.Entity<Etiqueta>().HasData(
                 new Etiqueta { Id = 1, Nome = "Urgente", Cor = "#FF5733" },
                 new Etiqueta { Id = 2, Nome = "Importante", Cor = "#FFC300" },

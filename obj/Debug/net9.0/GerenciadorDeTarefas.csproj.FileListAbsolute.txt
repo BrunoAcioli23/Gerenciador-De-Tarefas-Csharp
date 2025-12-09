@@ -217,6 +217,7 @@ C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\obj\Debug\net
 C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\obj\Debug\net9.0\GerenciadorDeTarefas.genruntimeconfig.cache
 C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\obj\Debug\net9.0\ref\GerenciadorDeTarefas.dll
 C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\obj\Debug\net9.0\compressed\jjx3juf4pd-{0}-0wa0cj4lz4-0wa0cj4lz4.gz
-C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\obj\Debug\net9.0\compressed\6q0si1okrf-{0}-aca2oiyx2r-aca2oiyx2r.gz
 C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
 C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\obj\Debug\net9.0\compressed\7lvsav24xx-{0}-gz8hwpt31k-gz8hwpt31k.gz
+C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\obj\Debug\net9.0\GerenciadorDeTarefas.sourcelink.json
+C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\obj\Debug\net9.0\compressed\6q0si1okrf-{0}-b76zcknbjp-b76zcknbjp.gz

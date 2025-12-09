@@ -1,6 +1,6 @@
 wwwroot\css\reset.css
+wwwroot\css\site.css
 wwwroot\favicon.ico
-wwwroot\js\site.js
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
@@ -61,10 +61,10 @@ wwwroot\lib\jquery\dist\jquery.slim.js
 wwwroot\lib\jquery\dist\jquery.slim.min.js
 wwwroot\lib\jquery\dist\jquery.slim.min.map
 wwwroot\lib\jquery\LICENSE.txt
-wwwroot\css\site.css
+wwwroot\js\site.js
 C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\wwwroot\css\reset.css
+C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\wwwroot\css\site.css
 C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\wwwroot\favicon.ico
-C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\wwwroot\js\site.js
 C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
 C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
@@ -124,4 +124,4 @@ C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\wwwroot\lib\j
 C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\wwwroot\lib\jquery\dist\jquery.slim.min.js
 C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\wwwroot\lib\jquery\dist\jquery.slim.min.map
 C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\wwwroot\lib\jquery\LICENSE.txt
-C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\wwwroot\css\site.css
+C:\Users\bruno\Workspace\GerenciadorDeTarefas\GerenciadorDeTarefas\wwwroot\js\site.js
