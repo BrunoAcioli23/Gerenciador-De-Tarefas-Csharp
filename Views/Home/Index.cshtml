@@ -1,0 +1,130 @@
+﻿@model IEnumerable<GerenciadorDeTarefas.Models.List>;
+
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section>
+    @foreach (var lista in Model)
+    {   
+     
+        <div class="listas">
+
+            <div class="lista-cabecalho">
+                <h1>@lista.Titulo</h1>
+            </div>
+
+            @foreach (var cartao in lista.Cartoes)
+            {
+                <div onclick="abrirDetalhes(@cartao.Id)" class="card">
+
+                    <div class="card-cabecalho">
+                        <h3>@cartao.Titulo</h3>
+                    </div>
+
+                    @if (cartao.CardEtiquetas != null && cartao.CardEtiquetas.Any())
+                    {
+                        <div class="card-etiquetas">
+                            @foreach (var cardEtiqueta in cartao.CardEtiquetas.Take(3))
+                            {
+                                <span class="etiqueta-badge" style="background-color: @cardEtiqueta.Etiqueta.Cor;">
+                                    @cardEtiqueta.Etiqueta.Nome
+                                </span>
+                            }
+                            @if (cartao.CardEtiquetas.Count > 3)
+                            {
+                                <span class="etiqueta-badge etiqueta-mais">
+                                    +@(cartao.CardEtiquetas.Count - 3)
+                                </span>
+                            }
+                        </div>
+                    }
+
+                    @if (cartao.Descricao != null)
+                    {
+                        <div class="card-body">
+                            <h3>@cartao.Descricao</h3>
+                        </div>
+                    } 
+
+                    @if (cartao.DataInicio != DateTime.MinValue)
+                    {
+                        <div class="card-footer">
+                            <i class="fa-regular fa-clock"></i>
+                            <h3>@cartao.DataInicio.ToString("dd/MM/yyyy")</h3>
+                            <p>-</p>
+                            <h3>@cartao.DataFim.ToString("dd/MM/yyyy")</h3>
+                        </div>
+                    }
+                </div>
+            }
+
+            <div class="wrapper-adicionar-cartao">
+
+                <input type="checkbox" id="toggle-cartao-@lista.Id" class="toggle-checkbox" />
+
+                <label for="toggle-cartao-@lista.Id" class="btn-adicionar-cartao-principal">
+                    + Adicionar outro cartão
+                </label>
+
+                <div class="container-adicionar-cartao">
+                    <form asp-controller="Home" asp-action="CriarCartao" method="post">
+
+                        <input type="hidden" name="ListaId" value="@lista.Id" />
+
+                        <input class="titulo-adicionar-cartao" type="text" name="Titulo" placeholder="Título do cartão..." required />
+
+                        <div style="display: flex; gap: 5px; margin-top: 5px;">
+                            <button class="btn-adicionar-cartao" type="submit">Adicionar cartão</button>
+
+                            <label for="toggle-cartao-@lista.Id" class="btn-fechar">X</label>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    }
+
+    <div class="wrapper-adicionar-lista">
+
+        <input type="checkbox" id="toggle-lista" class="toggle-checkbox" />
+
+
+
+        <label for="toggle-lista" class="btn-adicionar-lista-principal">
+
+            + Adicionar outra lista
+
+        </label>
+
+
+
+        <div class="container-adicionar-lista">
+
+            <form asp-controller="Home" asp-action="CriarLista" method="post">
+
+                <input class="titulo-adicionar-lista" type="text" name="Titulo" placeholder="Lista de..." required />
+
+
+
+                <div style="display: flex; gap: 5px; margin-top: 5px;">
+
+                    <button class="btn-adicionar-lista" type="submit">Adicionar Lista</button>
+
+
+
+                    <label for="toggle-lista" class="btn-fechar">X</label>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div id="modal-container"></div>

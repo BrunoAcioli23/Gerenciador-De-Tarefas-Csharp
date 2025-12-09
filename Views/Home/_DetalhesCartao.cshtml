@@ -1,0 +1,152 @@
+﻿@model GerenciadorDeTarefas.Models.Card
+
+<div class="modal-backdrop-modern" onclick="fecharModal()">
+    <div class="modal-conteudo-modern" onclick="event.stopPropagation()">
+
+        <form asp-controller="Home" asp-action="EditarCartao" method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <!-- Header do Modal -->
+            <div class="modal-header-modern">
+                <div class="header-icon">
+                    <i class="fa-solid fa-credit-card"></i>
+                </div>
+                <input asp-for="Titulo" class="input-titulo-modal-modern" placeholder="Título do cartão" required />
+                <button type="button" class="btn-fechar-modern" onclick="fecharModal()" title="Fechar">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+
+            <div class="modal-body-modern">
+                
+                <!-- Grid Layout -->
+                <div class="modal-grid">
+                    
+                    <!-- Coluna Principal -->
+                    <div class="modal-col-principal">
+                        
+                        <!-- Seção Etiquetas -->
+                        <div class="secao-card">
+                            <div class="secao-header">
+                                <i class="fa-solid fa-tags"></i>
+                                <h3>Etiquetas</h3>
+                            </div>
+                            <div class="etiquetas-container-modern">
+                                @foreach (var etiqueta in ViewBag.Etiquetas as List<GerenciadorDeTarefas.Models.Etiqueta>)
+                                {
+                                    var isChecked = (ViewBag.EtiquetasSelecionadas as List<int>)?.Contains(etiqueta.Id) ?? false;
+                                    <label class="etiqueta-checkbox-modern" style="--etiqueta-cor: @etiqueta.Cor;">
+                                        <input type="checkbox" 
+                                               name="etiquetasSelecionadas" 
+                                               value="@etiqueta.Id" 
+                                               @(isChecked ? "checked" : "") />
+                                        <span class="etiqueta-checkmark"></span>
+                                        <span class="etiqueta-nome-modern">@etiqueta.Nome</span>
+                                    </label>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Seção Descrição -->
+                        <div class="secao-card">
+                            <div class="secao-header">
+                                <i class="fa-solid fa-align-left"></i>
+                                <h3>Descrição</h3>
+                            </div>
+                            <textarea asp-for="Descricao" 
+                                      class="area-descricao-modern" 
+                                      placeholder="Adicione uma descrição mais detalhada..."
+                                      rows="5"></textarea>
+                        </div>
+
+                        <!-- Seção Datas -->
+                        <div class="secao-card">
+                            <div class="secao-header">
+                                <i class="fa-regular fa-clock"></i>
+                                <h3>Período</h3>
+                            </div>
+                            <div class="datas-grid">
+                                <div class="data-input-group">
+                                    <label class="data-label">
+                                        <i class="fa-solid fa-calendar-plus"></i> Início
+                                    </label>
+                                    <input asp-for="DataInicio" type="date" class="input-date-modern" />
+                                </div>
+                                <div class="data-separator">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </div>
+                                <div class="data-input-group">
+                                    <label class="data-label">
+                                        <i class="fa-solid fa-calendar-check"></i> Fim
+                                    </label>
+                                    <input asp-for="DataFim" type="date" class="input-date-modern" />
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Coluna Lateral - Ações -->
+                    <div class="modal-col-lateral">
+                        
+                        <div class="lateral-header">
+                            <h4>Adicionar ao cartão</h4>
+                        </div>
+
+                        <!-- Mover para Lista -->
+                        <div class="action-card">
+                            <div class="action-icon">
+                                <i class="fa-solid fa-list"></i>
+                            </div>
+                            <div class="action-content">
+                                <label class="action-label">Lista</label>
+                                <select asp-for="ListaId" 
+                                        asp-items="@ViewBag.Listas" 
+                                        class="select-modern" 
+                                        id="selectLista" 
+                                        onchange="atualizarPosicoes()">
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Posição -->
+                        <div class="action-card">
+                            <div class="action-icon">
+                                <i class="fa-solid fa-arrow-down-1-9"></i>
+                            </div>
+                            <div class="action-content">
+                                <label class="action-label">Posição</label>
+                                <select asp-for="Posicao" 
+                                        class="select-modern" 
+                                        id="selectPosicao">
+                                    @if (ViewBag.Posicoes != null)
+                                    {
+                                        @foreach (var posicao in ViewBag.Posicoes)
+                                        {
+                                            <option value="@posicao.Value" selected="@posicao.Selected">@posicao.Text</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Footer do Modal -->
+            <div class="modal-footer-modern">
+                <button type="button" class="btn-cancelar-modern" onclick="fecharModal()">
+                    <i class="fa-solid fa-times"></i> Cancelar
+                </button>
+                <button type="submit" class="btn-salvar-modern">
+                    <i class="fa-solid fa-check"></i> Salvar Alterações
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
